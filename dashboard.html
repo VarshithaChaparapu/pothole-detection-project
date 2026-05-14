@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SafeRoad AI - Dashboard</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">SafeRoad AI</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="about.html">About</a>
+        <div id="auth-links">
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+      </div>
+    </nav>
+    <main class="dashboard-main">
+      <div id="user-info" class="dashboard-header"></div>
+      
+      <div class="dashboard-content">
+        <div class="dashboard-sidebar">
+          <div class="sidebar-menu">
+            <a href="#" class="active"><span>📊</span> Overview</a>
+            <a href="#"><span>🚗</span> Vehicle Status</a>
+            <a href="routeanalysis.html"><span>🛣️</span> Route Analysis</a>
+            <a href="#"><span>⚠️</span> Incident Reports</a>
+            <a href="#"><span>⚙️</span> Settings</a>
+          </div>
+        </div>
+        
+        <div class="dashboard-main-content">
+          <div class="dashboard-welcome">
+            <h1>Dashboard</h1>
+            <p>Welcome to your SafeRoad AI dashboard. Monitor your driving patterns and safety alerts.</p>
+          </div>
+          
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <h3>Safety Score</h3>
+              <div class="stat-value">92<span>/ 100</span></div>
+              <div class="stat-trend positive">↑ 5% from last week</div>
+            </div>
+            <div class="stat-card">
+              <h3>Alerts Today</h3>
+              <div class="stat-value">3</div>
+              <div class="stat-trend negative">↑ 1 from yesterday</div>
+            </div>
+            <div class="stat-card">
+              <h3>Distance Monitored</h3>
+              <div class="stat-value">1,245<span>km</span></div>
+              <div class="stat-trend neutral">This month</div>
+            </div>
+            <div class="stat-card">
+              <h3>Potential Incidents Avoided</h3>
+              <div class="stat-value">17</div>
+              <div class="stat-trend positive">Since you joined</div>
+            </div>
+          </div>
+          
+          <div class="dashboard-charts">
+            <div class="chart-container">
+              <h3>Weekly Safety Analysis</h3>
+              <canvas id="safetyChart"></canvas>
+            </div>
+            <div class="chart-container">
+              <h3>Alert Types</h3>
+              <canvas id="alertChart"></canvas>
+            </div>
+          </div>
+          
+          <div class="recent-alerts">
+            <h3>Recent Alerts</h3>
+            <div class="alert-list">
+              <div class="alert-item">
+                <div class="alert-icon warning">⚠️</div>
+                <div class="alert-content">
+                  <h4>Sudden Braking Detected</h4>
+                  <p>Today, 10:23 AM - Highway 101, Mile 45</p>
+                </div>
+                <div class="alert-action">
+                  <button class="btn small-btn">Details</button>
+                </div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon info">ℹ️</div>
+                <div class="alert-content">
+                  <h4>Speed Limit Change</h4>
+                  <p>Today, 09:15 AM - Main Street, Downtown</p>
+                </div>
+                <div class="alert-action">
+                  <button class="btn small-btn">Details</button>
+                </div>
+              </div>
+              <div class="alert-item">
+                <div class="alert-icon warning">⚠️</div>
+                <div class="alert-content">
+                  <h4>Lane Departure Warning</h4>
+                  <p>Yesterday, 5:45 PM - Interstate 5, North</p>
+                </div>
+                <div class="alert-action">
+                  <button class="btn small-btn">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>SafeRoad AI</h3>
+          <p>Making roads safer with artificial intelligence</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: techtrio@saferoadai.com</p>
+          <p>Alternate Email:21jr1a0503@gmail.com</p>
+          <p>Alternate Email 1:21jr1a0516@gmail.com</p>
+          <p>Alternate Email 2:21jr1a0517@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SafeRoad AI. All rights reserved.</p>
+      </div>
+    </footer>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Check if user is logged in
+        const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || 'null');
+        if (!currentUser) {
+          // Redirect to login if not logged in
+          window.location.href = 'login.html';
+          return;
+        }
+        
+        // Safety Chart
+        const safetyCtx = document.getElementById('safetyChart');
+        if (safetyCtx) {
+          new Chart(safetyCtx, {
+            type: 'line',
+            data: {
+              labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+              datasets: [{
+                label: 'Safety Score',
+                data: [85, 87, 84, 90, 88, 95, 92],
+                borderColor: 'rgb(75, 192, 192)',
+                tension: 0.1,
+                fill: true,
+                backgroundColor: 'rgba(75, 192, 192, 0.2)'
+              }]
+            },
+            options: {
+              responsive: true,
+              scales: {
+                y: {
+                  beginAtZero: false,
+                  min: 70,
+                  max: 100
+                }
+              }
+            }
+          });
+        }
+        
+        // Alert Types Chart
+        const alertCtx = document.getElementById('alertChart');
+        if (alertCtx) {
+          new Chart(alertCtx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Sudden Braking', 'Lane Departure', 'Tailgating', 'Speeding', 'Distraction'],
+              datasets: [{
+                data: [12, 19, 8, 15, 7],
+                backgroundColor: [
+                  'rgba(255, 99, 132, 0.7)',
+                  'rgba(54, 162, 235, 0.7)',
+                  'rgba(255, 206, 86, 0.7)',
+                  'rgba(75, 192, 192, 0.7)',
+                  'rgba(153, 102, 255, 0.7)'
+                ]
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: {
+                  position: 'right'
+                }
+              }
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

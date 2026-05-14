@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "start": "servor --reload"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "express": "^4.21.2",
+    "servor": "^4.0.2"
+  }
+}

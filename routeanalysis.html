@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeRoad AI - Route Analysis</title>
+    <link rel="stylesheet" href="styles1.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="min-h-screen bg-gray-50">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <i data-lucide="map" class="h-8 w-8 text-blue-600"></i>
+                        <span class="ml-2 text-xl font-semibold">SafeRoad AI</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-4">Route Analysis</h1>
+                    
+                    <!-- Input Type Tabs -->
+                    <!-- <div class="border-b border-gray-200 mb-6">
+                        <nav class="tab-nav">
+                            <button class="tab-button active" data-tab="upload">
+                                <i data-lucide="upload" class="w-5 h-5 mr-2"></i>
+                                Upload File
+                            </button>
+                            <button class="tab-button" data-tab="camera">
+                                <i data-lucide="camera" class="w-5 h-5 mr-2"></i>
+                                Take Photo
+                            </button>
+                            <button class="tab-button" data-tab="video">
+                                <i data-lucide="video" class="w-5 h-5 mr-2"></i>
+                                Record Video
+                            </button>
+                        </nav>
+                    </div> -->
+
+                    <!-- Upload Section -->
+                    <!-- <div id="upload-section" class="space-y-6">
+                        <div class="upload-zone border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                            <input
+                                type="file"
+                                id="file-upload"
+                                class="hidden"
+                                accept="image/*,video/*"
+                            />
+                            <label for="file-upload" class="cursor-pointer flex flex-col items-center justify-center">
+                                <i data-lucide="upload" class="w-12 h-12 text-gray-400"></i>
+                                <p class="mt-2 text-sm text-gray-600" id="upload-text">
+                                    Click to upload or drag and drop
+                                </p>
+                                <p class="text-xs text-gray-500" id="file-type-text">
+                                    PNG, JPG up to 10MB
+                                </p>
+                            </label>
+                        </div>
+                    </div> -->
+
+                    <!-- Camera Section -->
+                    <!-- <div id="camera-section" class="space-y-6 hidden">
+                        <div class="camera-container">
+                            <video id="camera-preview" class="w-full h-auto rounded-lg" autoplay playsinline></video>
+                            <button id="capture-photo" class="mt-4 bg-orange-500 hover:bg-orange-600 text-white">
+                                <i data-lucide="camera" class="w-5 h-5 mr-2"></i>
+                                Take Photo
+                            </button>
+                        </div>
+                    </div> -->
+
+                    <!-- Video Recording Section -->
+                    <!-- <div id="video-section" class="space-y-6 hidden">
+                        <div class="video-container">
+                            <video id="video-stream" class="w-full h-auto rounded-lg" autoplay playsinline></video>
+                            <div class="flex space-x-4 mt-4">
+                                <button id="start-recording" class="flex-1 bg-green-500 hover:bg-green-600 text-white">
+                                    <i data-lucide="video" class="w-5 h-5 mr-2"></i>
+                                    Start Recording
+                                </button>
+                                <button id="stop-recording" class="flex-1 bg-red-500 hover:bg-red-600 text-white hidden">
+                                    <i data-lucide="square" class="w-5 h-5 mr-2"></i>
+                                    Stop Recording
+                                </button>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <!-- Preview -->
+                    <!-- <div id="preview-container" class="mt-4 hidden">
+                        <img id="image-preview" class="max-w-full h-auto rounded-lg shadow-lg hidden" alt="Preview">
+                        <video id="video-preview" class="max-w-full h-auto rounded-lg shadow-lg hidden" controls></video>
+                    </div> -->
+
+                    <!-- Analyze Button -->
+                    <!-- <button
+                        id="analyze-button"
+                        class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-400 cursor-not-allowed mt-6"
+                        disabled
+                    >
+                        Analyze Route
+                    </button> -->
+
+                    <!-- Analysis Results -->
+                    <div id="analysis-results" class="mt-6 hidden">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-4">Analysis Results</h2>
+                        <div id="results-container" class="space-y-4">
+                            <!-- Results will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <iframe src="http://localhost:7860" width="100%" height="600px"></iframe>
+        </main>
+    </div>
+    <script src="script1.js"></script>
+</body>
+</html>

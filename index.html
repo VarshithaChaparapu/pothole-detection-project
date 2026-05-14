@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SafeRoad AI - Home</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">SafeRoad AI</div>
+      <div class="nav-links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="about.html">About</a>
+        <div id="auth-links">
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <h1>AI-Driven Road Safety System</h1>
+          <p>Preventing accidents through real-time monitoring and intelligent alerts</p>
+          <div class="cta-buttons">
+            <a href="register.html" class="btn primary-btn">Get Started</a>
+            <a href="about.html" class="btn secondary-btn">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://cdn.motor1.com/images/mgl/qx3ZJ/s1/ford-focus-pothole.jpg" alt="AI Road Safety">
+        </div>
+      </section>
+      
+      <section class="features">
+        <h2>Key Features</h2>
+        <div class="feature-cards">
+          <div class="feature-card">
+            <div class="feature-icon">🚗</div>
+            <h3>Real-time Monitoring</h3>
+            <p>Advanced AI algorithms monitor driving patterns and road conditions in real-time.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚠️</div>
+            <h3>Collision Prevention</h3>
+            <p>Early warning system alerts drivers of potential collision risks.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Data Analytics</h3>
+            <p>Comprehensive analytics to identify risk patterns and improve safety measures.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Mobile Integration</h3>
+            <p>Seamless integration with mobile devices for on-the-go safety alerts.</p>
+          </div>
+        </div>
+      </section>
+      
+      <section class="statistics">
+        <h2>Road Safety Statistics</h2>
+        <div class="stats-container">
+          <div class="stats-chart">
+            <canvas id="accidentChart"></canvas>
+          </div>
+          <div class="stats-info">
+            <div class="stat-item">
+              <h3>94%</h3>
+              <p>Reduction in accidents with AI monitoring</p>
+            </div>
+            <div class="stat-item">
+              <h3>3.5s</h3>
+              <p>Average early warning time before potential incidents</p>
+            </div>
+            <div class="stat-item">
+              <h3>24/7</h3>
+              <p>Continuous monitoring and protection</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="testimonials">
+        <h2>What Our Users Say</h2>
+        <div class="testimonial-cards">
+          <div class="testimonial-card">
+            <p>"The SafeRoad AI system has completely transformed our fleet safety. We've seen a dramatic decrease in incidents since implementation."</p>
+            <div class="testimonial-author">
+              <strong>Sarah Johnson</strong>
+              <span>Fleet Manager, TransGlobal Logistics</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p>"As a daily commuter, the early warning system has saved me from at least two potential accidents. It's like having an extra set of eyes on the road."</p>
+            <div class="testimonial-author">
+              <strong>Michael Chen</strong>
+              <span>Software Engineer</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <div id="user-info"></div>
+    </main>
+    
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>SafeRoad AI</h3>
+          <p>Making roads safer with artificial intelligence</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: techtrio@saferoadai.com</p>
+          <p>Alternate Email:21jr1a0503@gmail.com</p>
+          <p>Alternate Email 1:21jr1a0516@gmail.com</p>
+          <p>Alternate Email 2:21jr1a0517@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SafeRoad AI. All rights reserved.</p>
+      </div>
+    </footer>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Chart for accident statistics
+        const ctx = document.getElementById('accidentChart');
+        if (ctx) {
+          new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+              datasets: [{
+                label: 'Accidents without AI',
+                data: [65, 59, 80, 81, 56, 55],
+                borderColor: 'rgb(255, 99, 132)',
+                tension: 0.1
+              }, {
+                label: 'Accidents with AI',
+                data: [28, 25, 19, 12, 8, 5],
+                borderColor: 'rgb(54, 162, 235)',
+                tension: 0.1
+              }]
+            },
+            options: {
+              responsive: true,
+              scales: {
+                y: {
+                  beginAtZero: true
+                }
+              }
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
